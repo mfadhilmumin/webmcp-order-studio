@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebMCP Order Studio - Prototipe Web Agent-Ready</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('webmcp-studio-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 18v3"></path>
+            <path d="M8 10l2.5 2L8 14"></path>
+            <path d="M13 14h3"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">WebMCP Order Studio</h1>
+          <p class="brand-sub">Prototipe Micro-Tool W3C WebMCP oleh Muhammad Fadhil Mu'min</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="status-pill" id="runtimeBadge">
+          <span class="status-dot"></span>
+          <span id="runtimeText">Memeriksa WebMCP Runtime...</span>
+        </span>
+        <span class="status-pill" id="toolCountBadge">0 Tools Terdaftar</span>
+        <button type="button" class="btn btn-icon" id="themeToggle" aria-label="Ganti tema terang atau gelap" title="Mode Terang / Gelap">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- KOLOM KIRI: APLIKASI WEB MANUSIA YANG AGENT-READY -->
+    <div class="stack">
+      <section class="card intro-banner">
+        <h2>Website yang Bisa Dipakai Manusia dan Agen AI Secara Langsung</h2>
+        <p>
+          Halaman ini menerapkan standar terbuka <strong>W3C WebMCP</strong> (<code>document.modelContext.registerTool</code> dan HTML deklaratif <code>&lt;form toolname&gt;</code>). Alih-alih menyuruh agen AI menebak tombol di DOM, katalog, kalkulator estimasi, dan formulir brief di bawah mengekspos fungsi terstruktur secara langsung di browser.
+        </p>
+        <div class="meta-strip">
+          <span class="tag tag-accent">Imperative API: 3 tools</span>
+          <span class="tag tag-accent">Declarative Form API: 1 tool</span>
+          <span class="tag">Zero Backend Dependency</span>
+          <span class="tag">Spec: webmachinelearning/webmcp</span>
+        </div>
+      </section>
+
+      <!-- 1. KATALOG LAYANAN -->
+      <section class="card" id="catalogCard">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">1. Katalog Layanan Web & AI Workflow</h3>
+            <p class="card-desc">Tersedia bagi manusia via filter di bawah, dan bagi agen lewat tool <code>filter_service_catalog</code>.</p>
+          </div>
+          <span class="tag">Imperative JS</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field">
+            <label for="searchKeyword">Kata kunci</label>
+            <input type="text" id="searchKeyword" placeholder="Contoh: Laravel, MCP, UI/UX" />
+          </div>
+          <div class="field">
+            <label for="categoryFilter">Kategori</label>
+            <select id="categoryFilter">
+              <option value="all">Semua Kategori</option>
+              <option value="web">Web Development</option>
+              <option value="ai">AI & MCP Workflow</option>
+              <option value="uiux">UI/UX & Audit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="maxBudgetFilter">Batas Anggaran (Rp)</label>
+            <input type="number" id="maxBudgetFilter" min="0" step="500000" placeholder="Tanpa batas" />
+          </div>
+        </div>
+
+        <div class="service-grid" id="serviceGrid"></div>
+      </section>
+
+      <!-- 2. KALKULATOR ESTIMASI PROYEK -->
+      <section class="card" id="estimatorCard">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">2. Estimator Biaya & Durasi Proyek</h3>
+            <p class="card-desc">Dapat dihitung manual atau dipanggil langsung oleh agen melalui <code>estimate_web_project</code>.</p>
+          </div>
+          <span class="tag">Imperative JS</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="estPackage">Paket Dasar</label>
+            <select id="estPackage">
+              <option value="landing">Landing Page Konversi (Rp 3.000.000)</option>
+              <option value="webapp" selected>Web App Laravel / TypeScript (Rp 7.500.000)</option>
+              <option value="ai_workflow">Integrasi AI Workflow & MCP (Rp 6.000.000)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="estUrgency">Prioritas Pengerjaan</label>
+            <select id="estUrgency">
+              <option value="standard" selected>Standar (1.0x)</option>
+              <option value="fast">Fast Track / Prioritas (1.25x)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-grid" id="featureCheckboxes">
+          <label class="check-option"><input type="checkbox" value="auth" checked /> Sistem Login & Role (+Rp 1,2 jt)</label>
+          <label class="check-option"><input type="checkbox" value="payment_gateway" /> Payment Gateway (+Rp 1,8 jt)</label>
+          <label class="check-option"><input type="checkbox" value="ai_agent" checked /> WebMCP / AI Agent (+Rp 2,5 jt)</label>
+          <label class="check-option"><input type="checkbox" value="cms" /> Dashboard Admin & CMS (+Rp 1,5 jt)</label>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="calcEstimateBtn">Hitung Ulang Estimasi</button>
+
+        <div class="estimate-box" id="estimateResult" aria-live="polite">
+          <div>
+            <div class="metric-label">Total Estimasi</div>
+            <div class="metric-value" id="estTotal">Rp 11.200.000</div>
+          </div>
+          <div>
+            <div class="metric-label">Perkiraan Durasi</div>
+            <div class="metric-value" id="estDuration">4 minggu</div>
+          </div>
+          <div>
+            <div class="metric-label">Modul Aktif</div>
+            <div class="metric-value" id="estModules">2 modul</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FORM BRIEF DECLARATIVE WEBMCP -->
+      <section class="card" id="briefCard">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">3. Formulir Brief Proyek (Declarative WebMCP Form)</h3>
+            <p class="card-desc">Elemen <code>&lt;form toolname="create_project_brief"&gt;</code> otomatis terbaca sebagai tool JSON Schema.</p>
+          </div>
+          <span class="tag tag-accent">Declarative HTML</span>
+        </div>
+
+        <form id="briefForm"
+              toolname="create_project_brief"
+              tooldescription="Membuat dan menyimpan brief order proyek web atau otomasi AI baru ke daftar antrean lokal.">
+          <div class="form-grid">
+            <div class="field">
+              <label for="clientName">Nama Klien / Bisnis</label>
+              <input type="text" id="clientName" name="clientName" required
+                     toolparamdescription="Nama lengkap klien atau nama perusahaan"
+                     placeholder="Contoh: PT Nusantara Digital" />
+            </div>
+            <div class="field">
+              <label for="projectType">Jenis Proyek</label>
+              <select id="projectType" name="projectType" required
+                      toolparamdescription="Kategori proyek: landing, webapp, ai_workflow, atau uiux_audit">
+                <option value="landing">Landing Page</option>
+                <option value="webapp" selected>Web App (Laravel / TypeScript)</option>
+                <option value="ai_workflow">AI Workflow & MCP</option>
+                <option value="uiux_audit">Audit & Redesign UI/UX</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budgetIdr">Anggaran Target (Rp)</label>
+              <input type="number" id="budgetIdr" name="budgetIdr" required min="1000000" step="500000" value="8000000"
+                     toolparamdescription="Estimasi anggaran klien dalam Rupiah (angka)" />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email Kontak</label>
+              <input type="email" id="contactEmail" name="contactEmail" required
+                     toolparamdescription="Alamat email aktif klien untuk tindak lanjut"
+                     placeholder="nama@perusahaan.com" />
+            </div>
+            <div class="field form-full">
+              <label for="summary">Ringkasan Kebutuhan</label>
+              <textarea id="summary" name="summary" required
+                        toolparamdescription="Deskripsi singkat tujuan proyek, fitur utama, dan target deadline"
+                        placeholder="Jelaskan tujuan proyek, fitur inti, dan target rilis..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary">Simpan Brief ke Antrean</button>
+            <button type="button" class="btn" id="clearBriefsBtn">Bersihkan Antrean</button>
+          </div>
+          <div id="briefFormNotice" hidden></div>
+        </form>
+
+        <div style="margin-top: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:13.5px;">Antrean Brief Tersimpan (<span id="briefCount">0</span>)</strong>
+            <span class="tag">Tool: list_submitted_briefs</span>
+          </div>
+          <div class="brief-list" id="briefList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- KOLOM KANAN: SIMULATOR AGEN AI & INSPEKTOR WEBMCP -->
+    <aside class="inspector-panel">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">WebMCP Agent Inspector</h3>
+            <p class="card-desc">Uji pemanggilan tool layaknya Opera AI / Chrome WebMCP langsung di tab ini.</p>
+          </div>
+          <span class="tag tag-warn">Live Sandbox</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="simulator" role="tab" aria-selected="true">Simulator Agen</button>
+          <button type="button" class="tab-btn" data-tab="registry" role="tab" aria-selected="false">Schema Registry</button>
+          <button type="button" class="tab-btn" data-tab="snippet" role="tab" aria-selected="false">Kode Snippet</button>
+        </div>
+
+        <!-- TAB 1: SIMULATOR -->
+        <div class="tab-pane active" id="tab-simulator">
+          <div class="field" style="margin-bottom: 12px;">
+            <label>Skenario Cepat Agen (1 Klik)</label>
+            <div class="preset-list">
+              <button type="button" class="btn preset-btn" data-preset="filter_affordable">
+                <span>1. Cari layanan di bawah Rp 5 juta</span>
+                <span class="tag">filter_service_catalog</span>
+              </button>
+              <button type="button" class="btn preset-btn" data-preset="estimate_saas">
+                <span>2. Hitung Web App + Payment + AI Agent</span>
+                <span class="tag">estimate_web_project</span>
+              </button>
+              <button type="button" class="btn preset-btn" data-preset="submit_brief">
+                <span>3. Isi & kirim Declarative Form otomatis</span>
+                <span class="tag">create_project_brief</span>
+              </button>
+              <button type="button" class="btn preset-btn" data-preset="list_briefs">
+                <span>4. Baca daftar brief sebagai JSON terstruktur</span>
+                <span class="tag">list_submitted_briefs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="simToolSelect">Tool Terdaftar</label>
+            <select id="simToolSelect"></select>
+          </div>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="simArgsInput">Argumen JSON</label>
+            <textarea id="simArgsInput" spellcheck="false" style="font-family: var(--font-mono); font-size: 12.5px; min-height: 110px;"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="runSimBtn" style="width: 100%;">
+            Jalankan Pemanggilan WebMCP Tool
+          </button>
+
+          <div id="simError" class="notice error" hidden></div>
+
+          <div class="efficiency-bar" id="efficiencyBar">
+            <div>
+              <span>Latensi Tool</span>
+              <strong id="statLatency">-</strong>
+            </div>
+            <div>
+              <span>Output WebMCP</span>
+              <strong id="statPayload">-</strong>
+            </div>
+            <div>
+              <span>Hemat vs DOM</span>
+              <strong id="statSavings">-</strong>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <label style="font-size: 12.5px; font-weight: 600; color: var(--text-muted);">Jejak Eksekusi (Structured Response)</label>
+            <pre class="code-block" id="simOutput">// Pilih skenario cepat atau klik tombol di atas untuk menguji WebMCP tool.</pre>
+          </div>
+        </div>
+
+        <!-- TAB 2: REGISTRY -->
+        <div class="tab-pane" id="tab-registry">
+          <div id="registryList"></div>
+        </div>
+
+        <!-- TAB 3: SNIPPET -->
+        <div class="tab-pane" id="tab-snippet">
+          <p class="card-desc" style="margin-bottom: 10px;">
+            Salin pola W3C WebMCP ini ke proyek Laravel Blade, Next.js, atau HTML statis Anda:
+          </p>
+          <pre class="code-block" id="snippetCode"></pre>
+          <button type="button" class="btn btn-sm" id="copySnippetBtn" style="margin-top: 10px;">Salin Snippet</button>
+          <span id="copyStatus" style="font-size: 12.5px; color: var(--text-muted); margin-left: 8px;"></span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>WebMCP Order Studio &middot; Eksperimen lokal berbasis W3C WebMCP (Desember 2026)</span>
+    <span>
+      Referensi:
+      <a href="https://github.com/webmachinelearning/webmcp" target="_blank" rel="noreferrer">W3C WebMCP GitHub</a> &middot;
+      <a href="https://developer.chrome.com/docs/ai/webmcp" target="_blank" rel="noreferrer">Chrome Docs</a> &middot;
+      <a href="https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/" target="_blank" rel="noreferrer">Opera WebMCP News</a>
+    </span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
